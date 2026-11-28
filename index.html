@@ -10,19 +10,6 @@
     // the v2 site (ice terminal, ascii window, intro) is scoped under html.v2
     document.documentElement.classList.add('v2');
   </script>
-  <script>
-    // v2 home page: play the intro on a fresh visit (not when arriving from another page of the site)
-    (function () {
-      var d = document.documentElement, q = location.search, seen = false, internal = false;
-      if (!d.classList.contains('v2')) return;
-      try { seen = localStorage.getItem('sz-intro') === '1'; } catch (e) {}
-      try { internal = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
-      if (/[?&]intro(=|&|$)/.test(q)) { seen = false; internal = false; }
-      if (seen || internal || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      d.classList.add('intro');
-      setTimeout(function () { if (!window.__introStarted) d.classList.remove('intro'); }, 5000);
-    })();
-  </script>
 </head>
 <body>
   <header>
@@ -60,11 +47,10 @@
 
   <p class="next-hint" hidden></p>
 
-  <footer>last updated: november 19, 2026<span class="replay"> &middot; <a href="/?intro">replay intro</a></span></footer>
+  <footer>last updated: november 19, 2026</footer>
   <script src="/scroll.js"></script>
   <script src="/cursor.js"></script>
   <script src="/backdrop.js"></script>
   <script src="/window.js"></script>
-  <script src="/intro/intro.js" defer></script>
 </body>
 </html>
