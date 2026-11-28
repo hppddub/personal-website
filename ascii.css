@@ -312,3 +312,6 @@ html.v2 pre.banner { font-size: clamp(6px, 3.3cqi, 14px); }
 }
 .win-tip-jelly { pointer-events: auto; cursor: url("/cursor-pointer.svg") 6 1, pointer; }
 html.cursor-alt .win-tip-jelly { cursor: url("/cursor-pointer-2.svg") 6 1, pointer; }
+/* a bar between the arrow-key sections and the resume link, which only opens on click */
+nav .nav-sep { display: inline-block; margin: 0 10px 4px 0; color: #5e7f99; }
+html.v2 nav .nav-sep { flex: none; margin: 0 0 4px; }
