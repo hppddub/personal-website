@@ -166,7 +166,7 @@
   addEventListener('resize', function () { if (st.s === 'min') apply(false); });
 
   // ---- while minimized, moving between sections swaps the window's content in place
-  var SECTION = /^\/(about|education|experiences|projects|contact)?\/?$/;
+  var SECTION = /^\/(about|education|experiences|projects|blogs|contact)?\/?$/;
   var swapping = 0;
   function pageContent(doc) {
     return Array.prototype.slice.call(doc.body.children).filter(function (n) {
