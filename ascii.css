@@ -343,12 +343,17 @@ html.v2 nav a.here { background: #cfe9ff; color: #000; }
 .post-back a { color: #8fb8d8; text-decoration: none; }
 .post .kicker { color: #6a8ba5; margin: 0; }
 html.v2 main h1.post-title {
-  position: static; width: auto; height: auto; margin: 4px 0 8px; overflow: visible; clip: auto;
-  white-space: normal; font-size: 18px; color: #e6f4ff;
+  position: static; width: auto; height: auto; margin: 6px 0 8px; overflow: visible; clip: auto;
+  white-space: normal; font-size: 15px; color: #e6f4ff;
 }
+html.v2 main h1.post-title::before { content: "## "; color: #5e7f99; }
 .post .dek { color: #b5d6ef; margin: 0 0 10px; }
 .post .byline, .post .stats { color: #6a8ba5; margin: 2px 0; }
-.post .book { border-left: 1px solid #3a5266; padding: 2px 0 2px 2ch; margin: 18px 0; }
+.post .book { position: relative; padding: 2px 0 2px 2ch; margin: 18px 0; }
+.post .book::before {
+  content: "|\A|\A|\A|\A|\A|\A|\A|\A"; white-space: pre; position: absolute; left: 0; top: 2px; bottom: 2px;
+  overflow: hidden; color: #3a5266; line-height: 1.35;
+}
 .post .book p { margin: 2px 0; }
 .post .book-kind { color: #6a8ba5; }
 .post .toc { margin: 18px 0 8px; }
