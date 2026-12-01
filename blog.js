@@ -2,6 +2,7 @@
 //   on /blogs, clicking a post loads it into the right-hand pane (the url changes to the post's)
 //   on a post's own page, the blog list is fetched and put back on its left
 // on a narrow window nothing happens here: posts open as normal pages.
+// it also runs each post's view counter (shown only on the vercel.app site, counted on both).
 (function () {
   var WIDE = 900; // main's width in px from which the list and a post sit side by side
   var main = document.querySelector('main');
@@ -48,6 +49,34 @@
     var b = document.querySelector('.win-body'); if (b) b.scrollTop = 0;
   }
 
+  // ---- view counter, on the free Abacus counting api (https://abacus.jasoncameron.dev).
+  // each browser counts once per post. views are counted on both live domains but the
+  // number only shows on the vercel.app site (and locally, for testing).
+  // local and preview builds count into a separate namespace so they don't add to the real one.
+  var API = 'https://abacus.jasoncameron.dev';
+  var host = location.hostname;
+  var LIVE = /^((www\.)?stanleyzhou\.cv|stanleyzhou\.vercel\.app)$/.test(host);
+  var NS = LIVE ? 'stanleyzhou-blog-8d31f6' : 'stanleyzhou-blog-8d31f6-dev';
+  var SHOW = /\.vercel\.app$/.test(host) || host === 'localhost' || host === '127.0.0.1';
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function views(art) {
+    var key = art && art.getAttribute('data-key');
+    if (!key) return;
+    var seen = 'sz-seen:' + key, op = store(seen) ? 'get' : 'hit';
+    fetch(API + '/' + op + '/' + NS + '/' + encodeURIComponent(key))
+      .then(function (r) { if (r.status === 404) return { value: 0 }; if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        if (typeof j.value !== 'number') return;
+        if (op === 'hit') store(seen, '1');
+        var box = art.querySelector('.views'), n = art.querySelector('.views .count');
+        if (!SHOW || !box || !n) return;
+        n.textContent = Math.max(0, j.value);
+        box.querySelector('.unit').textContent = j.value === 1 ? ' view' : ' views';
+        box.hidden = false;
+      })
+      .catch(function () {});
+  }
+
   var reader = main.querySelector('.reader');
 
   // ---- on /blogs: open posts in the right-hand pane
@@ -55,7 +84,9 @@
     getDoc(url).then(function (doc) {
       var art = doc.querySelector('article.post');
       if (!art) throw new Error('no post');
-      reader.replaceChildren(document.importNode(art, true));
+      var copy = document.importNode(art, true);
+      reader.replaceChildren(copy);
+      views(copy);
       main.classList.add('open');
       var path = new URL(url, location.href).pathname;
       if (clean(location.pathname) !== clean(path)) history.pushState({ blog: 1 }, '', path);
@@ -88,6 +119,7 @@
 
   // ---- on a post's own page: put the blog list back on its left
   var art = main.querySelector('article.post');
+  views(art);
   if (!art || !wide()) return;
   getDoc('/blogs').then(function (doc) {
     var list = doc.querySelector('section#blogs');
