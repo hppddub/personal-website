@@ -77,7 +77,7 @@
       .catch(function () {});
   }
 
-  // ---- bigger text: a [+] / [-] in the post's top corner, remembered for the next visit
+  // ---- text size: big by default, with a [-] / [+] in the post's top corner, remembered for the next visit
   function sizer(art) {
     var row = art && art.querySelector('.post-back');
     if (!row || row.querySelector('.size-btn')) return;
@@ -88,7 +88,7 @@
       btn.textContent = big ? '[-] smaller text' : '[+] bigger text';
       btn.setAttribute('aria-pressed', big ? 'true' : 'false');
     }
-    if (store('sz-big') === '1') art.classList.add('big');
+    if (store('sz-big') !== '0') art.classList.add('big'); // big by default
     paint();
     btn.addEventListener('click', function () {
       art.classList.toggle('big');
