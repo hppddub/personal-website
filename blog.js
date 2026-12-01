@@ -36,10 +36,10 @@
     if (window.__scrollNavRefresh) window.__scrollNavRefresh();
   }
   function markActive(path) {
-    Array.prototype.forEach.call(main.querySelectorAll('#blogs details.posts a'), function (a) {
+    Array.prototype.forEach.call(main.querySelectorAll('#blogs .posts a'), function (a) {
       var on = !!path && clean(a.pathname) === clean(path);
       a.classList.toggle('active', on);
-      if (on) { a.setAttribute('aria-current', 'true'); a.closest('details').open = true; }
+      if (on) { a.setAttribute('aria-current', 'true'); }
       else a.removeAttribute('aria-current');
     });
   }
@@ -80,7 +80,7 @@
       if (isPost(a) && a.closest('#blogs') && wide()) { e.preventDefault(); open(a.href); }
     });
     // warm the posts so the first click is instant
-    if (wide()) Array.prototype.forEach.call(main.querySelectorAll('#blogs details.posts a'), function (a) {
+    if (wide()) Array.prototype.forEach.call(main.querySelectorAll('#blogs .posts a'), function (a) {
       if (isPost(a)) getDoc(a.href).catch(function () {});
     });
     return;

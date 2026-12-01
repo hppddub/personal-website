@@ -316,21 +316,10 @@ html.cursor-alt .win-tip-jelly { cursor: url("/cursor-pointer-2.svg") 6 1, point
 /* a bar between the arrow-key sections and the resume link, which only opens on click */
 nav .nav-sep { display: inline-block; margin: 0 10px 4px 0; color: #5e7f99; }
 html.v2 nav .nav-sep { flex: none; margin: 0 0 4px; }
-/* blogs: a series' posts fold away under a "> [+] posts (n)" line */
-details.posts summary { list-style: none; cursor: pointer; }
-details.posts summary::-webkit-details-marker { display: none; }
-details.posts .tog::before { content: "[+] "; color: #777; }
-details.posts[open] .tog::before { content: "[-] "; }
-details.posts summary:hover .tog::before, details.posts summary:focus-visible .tog::before { color: #fff; }
-details.posts summary:focus-visible { outline: none; }
-details.posts p.bullet.post { padding-left: 6ch; }
-details.posts .post .date::before { content: " - "; }
-html.v2 details.posts .tog::before { color: #5e7f99; }
-html.v2 details.posts summary:hover .tog::before, html.v2 details.posts summary:focus-visible .tog::before { color: #cfe9ff; }
-html.v2 details.posts .post .date { padding-left: 0; }
-details.posts summary { padding-left: 4ch; text-indent: -2ch; margin: 4px 0; }
-details.posts summary::before { content: "> "; color: #777; }
-html.v2 details.posts summary::before { color: #5e7f99; }
+/* blogs: a series' posts listed under a "> posts (n)" line */
+.posts p.bullet.post { padding-left: 6ch; }
+.posts .post .date::before { content: " - "; }
+html.v2 .posts .post .date { padding-left: 0; }
 
 /* ---------------------------------------------------------------------------
    blog posts (/blogs/<series>/<post>/): a readable column inside the window
@@ -393,10 +382,10 @@ html.v2 .post .prose h2 { margin: 30px 0 8px; color: #e6f4ff; font-size: 15px; }
 /* blogs on a wide window: the list on the left, the open post on the right (blog.js) */
 .blog-split.open { display: grid; grid-template-columns: minmax(30ch, 54ch) minmax(0, 1fr); gap: 0 3ch; align-items: start; }
 .blog-split.open > #blogs { position: sticky; top: 36px; }
-#blogs details.posts .date { white-space: nowrap; }
+#blogs .posts .date { white-space: nowrap; }
 .blog-split.open > .reader { border-left: 1px dashed #3a5266; padding-left: 3ch; min-width: 0; }
 .blog-split.open .post { padding-left: 0; }
-#blogs details.posts a.active { background: #cfe9ff; color: #000; text-decoration: none; }
+#blogs .posts a.active { background: #cfe9ff; color: #000; text-decoration: none; }
 @container (max-width: 931px) {
   .blog-split.open { display: block; }
   .blog-split.open > #blogs { display: none; }
