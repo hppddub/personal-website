@@ -333,7 +333,7 @@ html.v2 nav a.here { background: #cfe9ff; color: #000; }
 .post .kicker { color: #6a8ba5; margin: 0; }
 html.v2 main h1.post-title {
   position: static; width: auto; height: auto; margin: 6px 0 8px; overflow: visible; clip: auto;
-  white-space: normal; font-size: 15px; color: #e6f4ff;
+  white-space: normal; font-size: 1.07em; color: #e6f4ff;
 }
 html.v2 main h1.post-title::before { content: "## "; color: #5e7f99; }
 .post .dek { color: #b5d6ef; margin: 0 0 10px; }
@@ -352,12 +352,12 @@ html.v2 main h1.post-title::before { content: "## "; color: #5e7f99; }
 .post .toc a:hover { text-decoration: none; }
 .post .prose { color: #c4dcee; line-height: 1.6; }
 .post .prose p { margin: 10px 0; }
-html.v2 .post .prose h2 { margin: 30px 0 8px; color: #e6f4ff; font-size: 15px; }
+html.v2 .post .prose h2 { margin: 30px 0 8px; color: #e6f4ff; font-size: 1.07em; }
 .post .prose h2::before { content: "## "; color: #5e7f99; }
 .post .prose ol, .post .prose ul { margin: 10px 0; padding-left: 4ch; }
 .post .prose li { margin: 4px 0; }
 .post .fig { margin: 22px 0; }
-.post .fig pre { margin: 0; overflow-x: auto; color: #3a5266; line-height: 1.25; font-size: 13px; }
+.post .fig pre { margin: 0; overflow-x: auto; color: #3a5266; line-height: 1.25; font-size: 0.93em; }
 .post .fig b { font-weight: normal; color: #cfe9ff; }
 .post .fig i { font-style: normal; color: #6a8ba5; }
 .post .fig figcaption { color: #6a8ba5; margin-top: 6px; }
@@ -380,7 +380,7 @@ html.v2 .post .prose h2 { margin: 30px 0 8px; color: #e6f4ff; font-size: 15px; }
 .post .nw { white-space: nowrap; }
 
 /* blogs on a wide window: the list on the left, the open post on the right (blog.js) */
-.blog-split.open { display: grid; grid-template-columns: minmax(30ch, 54ch) minmax(0, 1fr); gap: 0 3ch; align-items: start; }
+.blog-split.open { display: grid; grid-template-columns: minmax(30ch, max-content) minmax(0, 1fr); gap: 0 2ch; align-items: start; }
 .blog-split.open > #blogs { position: sticky; top: 36px; }
 #blogs .posts .date { white-space: nowrap; }
 .blog-split.open > .reader { border-left: 1px dashed #3a5266; padding-left: 3ch; min-width: 0; }
@@ -391,3 +391,12 @@ html.v2 .post .prose h2 { margin: 30px 0 8px; color: #e6f4ff; font-size: 15px; }
   .blog-split.open > #blogs { display: none; }
   .blog-split.open > .reader { border-left: 0; padding-left: 0; }
 }
+
+/* bigger text: the [+] in a post's top corner scales the whole post up so it fills
+   the reading pane (blog.js). only offered while the list and the post sit side by side. */
+.blog-split.open > .reader { container-type: inline-size; }
+.post-back { display: flex; justify-content: space-between; align-items: baseline; gap: 2ch; }
+.post .size-btn { display: none; font: inherit; color: #8fb8d8; background: none; border: 0; padding: 0; }
+.post .size-btn:hover, .post .size-btn:focus-visible { background: #cfe9ff; color: #000; outline: none; }
+.blog-split.open .post .post-back:first-child .size-btn { display: inline; }
+.blog-split.open .post.big { font-size: clamp(14px, calc(100cqi / 48), 26px); max-width: 78ch; }

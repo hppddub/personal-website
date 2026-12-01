@@ -77,6 +77,27 @@
       .catch(function () {});
   }
 
+  // ---- bigger text: a [+] / [-] in the post's top corner, remembered for the next visit
+  function sizer(art) {
+    var row = art && art.querySelector('.post-back');
+    if (!row || row.querySelector('.size-btn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'size-btn';
+    function paint() {
+      var big = art.classList.contains('big');
+      btn.textContent = big ? '[-] smaller text' : '[+] bigger text';
+      btn.setAttribute('aria-pressed', big ? 'true' : 'false');
+    }
+    if (store('sz-big') === '1') art.classList.add('big');
+    paint();
+    btn.addEventListener('click', function () {
+      art.classList.toggle('big');
+      store('sz-big', art.classList.contains('big') ? '1' : '0');
+      paint();
+    });
+    row.appendChild(btn);
+  }
+
   var reader = main.querySelector('.reader');
 
   // ---- on /blogs: open posts in the right-hand pane
@@ -86,7 +107,7 @@
       if (!art) throw new Error('no post');
       var copy = document.importNode(art, true);
       reader.replaceChildren(copy);
-      views(copy);
+      views(copy); sizer(copy);
       main.classList.add('open');
       var path = new URL(url, location.href).pathname;
       if (clean(location.pathname) !== clean(path)) history.pushState({ blog: 1 }, '', path);
@@ -119,7 +140,7 @@
 
   // ---- on a post's own page: put the blog list back on its left
   var art = main.querySelector('article.post');
-  views(art);
+  views(art); sizer(art);
   if (!art || !wide()) return;
   getDoc('/blogs').then(function (doc) {
     var list = doc.querySelector('section#blogs');
