@@ -331,3 +331,56 @@ html.v2 details.posts .post .date { padding-left: 0; }
 details.posts summary { padding-left: 4ch; text-indent: -2ch; margin: 4px 0; }
 details.posts summary::before { content: "> "; color: #777; }
 html.v2 details.posts summary::before { color: #5e7f99; }
+
+/* ---------------------------------------------------------------------------
+   blog posts (/blogs/<series>/<post>/): a readable column inside the window
+   ------------------------------------------------------------------------ */
+nav a.here { background: #fff; color: #000; }
+html.v2 nav a.here { background: #cfe9ff; color: #000; }
+.post { max-width: 78ch; padding-left: 2ch; }
+.post .dim { color: #5e7f99; }
+.post-back { margin: 0 0 14px; }
+.post-back a { color: #8fb8d8; text-decoration: none; }
+.post-prompt { color: #3f5a70; margin: 0 0 18px; overflow-wrap: anywhere; }
+.post .kicker { color: #6a8ba5; margin: 0; }
+html.v2 main h1.post-title {
+  position: static; width: auto; height: auto; margin: 4px 0 8px; overflow: visible; clip: auto;
+  white-space: normal; font-size: 18px; color: #e6f4ff;
+}
+.post .dek { color: #b5d6ef; margin: 0 0 10px; }
+.post .byline, .post .stats { color: #6a8ba5; margin: 2px 0; }
+.post .book { border-left: 1px solid #3a5266; padding: 2px 0 2px 2ch; margin: 18px 0; }
+.post .book p { margin: 2px 0; }
+.post .book-kind { color: #6a8ba5; }
+.post .toc { margin: 18px 0 8px; }
+.post .toc-title { color: #6a8ba5; margin: 0 0 4px; }
+.post .toc ol { margin: 0; padding-left: 4ch; }
+.post .toc a { text-decoration: none; }
+.post .toc a:hover { text-decoration: none; }
+.post .prose { color: #c4dcee; line-height: 1.6; }
+.post .prose p { margin: 10px 0; }
+html.v2 .post .prose h2 { margin: 30px 0 8px; color: #e6f4ff; font-size: 15px; }
+.post .prose h2::before { content: "## "; color: #5e7f99; }
+.post .prose ol, .post .prose ul { margin: 10px 0; padding-left: 4ch; }
+.post .prose li { margin: 4px 0; }
+.post .fig { margin: 22px 0; }
+.post .fig pre { margin: 0; overflow-x: auto; color: #3a5266; line-height: 1.25; font-size: 13px; }
+.post .fig b { font-weight: normal; color: #cfe9ff; }
+.post .fig i { font-style: normal; color: #6a8ba5; }
+.post .fig figcaption { color: #6a8ba5; margin-top: 6px; }
+.post ul.expect { list-style: none; padding-left: 2ch; }
+.post ul.expect .g { display: inline-block; width: 5ch; color: #cfe9ff; }
+.post .roadmap { margin: 16px 0; padding-left: 2ch; line-height: 1.4; }
+.post .roadmap .rm-head { margin: 0 0 4px; color: #6a8ba5; }
+.post .roadmap .rm-head b { font-weight: normal; color: #cfe9ff; }
+.post .roadmap ol { list-style: none; padding: 0; margin: 0; }
+.post .roadmap li { display: flex; gap: 2ch; margin: 0; color: #5e7f99; }
+.post .roadmap li.here { color: #e6f4ff; }
+.post .roadmap .n { flex: none; }
+.post .roadmap .t { flex: none; min-width: 15ch; }
+.post .roadmap .w b { font-weight: normal; color: #cfe9ff; }
+.post ul.authors { list-style: none; padding-left: 2ch; }
+.post ul.authors b { font-weight: normal; color: #e6f4ff; }
+.post .signoff { color: #e6f4ff; }
+.post .post-end { color: #6a8ba5; margin: 30px 0 14px; padding-top: 12px; border-top: 1px dashed #3a5266; }
+@media (max-width: 480px) { .post { padding-left: 0; } .post .fig pre { font-size: 10px; } }

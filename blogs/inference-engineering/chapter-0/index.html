@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>stanley zhou | welcome to our blog!</title>
+  <meta name="description" content="Why we're annotating Inference Engineering, what we assume you know, and what to expect from the chapters ahead." />
+  <link rel="stylesheet" href="/ascii.css" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script>
+    // the v2 site (ice terminal, ascii window, intro) is scoped under html.v2
+    document.documentElement.classList.add('v2');
+  </script>
+</head>
+<body>
+  <header>
+    <a class="home" href="/"><pre class="banner" role="img" aria-label="stanley zhou">    <span class="r0">_             _               _</span>
+ <span class="r1">__| |_ __ _ _ _ | |___ _  _   __| |_  ___ _  _</span>
+<span class="r2">(_-&lt;</span><span class="s">| </span><span class="r2">_/ _` | &#x27; \|</span><span class="s">|</span><span class="r2">/</span><span class="s">|</span><span class="r2">-_) || | |_</span><span class="s">_</span><span class="r2">/</span><span class="s">|</span><span class="r2">&#x27;</span><span class="s">|</span><span class="r2">\/ _</span><span class="s">_</span><span class="r2">\ || |</span>
+<span class="r3">/__/\__\__,_|_||_|_\___|\_,</span><span class="s">|</span><span class="r3">|</span><span class="s">|</span><span class="r3">/__|_||_\___/\_,_|</span><span class="s">|</span>
+ <span class="s">/__/\__\__,_|_||_|_\___</span><span class="r4">|__/ </span><span class="s">| /__|_||_\___/\_,_|</span>
+                         <span class="s">|__/</span></pre></a>
+    <nav>
+      <a href="/about">about</a>
+      <a href="/education">education</a>
+      <a href="/experiences">experiences</a>
+      <a href="/projects">projects</a>
+      <a href="/blogs" class="here">blogs</a>
+      <a href="/contact">contact</a>
+      <span class="nav-sep" aria-hidden="true">|</span>
+      <a href="/assets/StanleyZhou-Resume.pdf" target="_blank" rel="noopener">resume</a>
+    </nav>
+  </header>
+
+  <div class="rule"></div>
+
+  <main>
+    <article class="post">
+      <p class="post-back"><a href="/blogs">&lt; back to blogs</a></p>
+      <p class="post-prompt" aria-hidden="true">stanley@waterloo:~/blogs/inference-engineering$ cat chapter-0.md</p>
+
+      <p class="kicker">annotations of inference engineering <span class="dim">&middot;</span> ch. 0</p>
+      <h1 class="post-title">welcome to our blog!</h1>
+      <p class="dek">Why we're annotating Inference Engineering, what we assume you know, and what to expect from the chapters ahead.</p>
+      <p class="byline">by <a href="https://michaelshihongzhang.com/">michael zhang</a> &amp; stanley zhou</p>
+      <p class="stats"><time datetime="2026-12-01">dec 1, 2026</time> <span class="dim">&middot;</span> 3 min read</p>
+
+      <div class="book">
+        <p class="book-kind">read alongside <span class="dim">&middot;</span> free pdf</p>
+        <p><a href="https://www.baseten.co/inference-engineering/" target="_blank" rel="noopener"><i>Inference Engineering</i> &#8599;</a></p>
+        <p class="dim">by Philip Kiely &amp; the Baseten team</p>
+      </div>
+
+      <div class="toc" role="navigation" aria-label="On this page">
+        <p class="toc-title">on this page</p>
+        <ol>
+          <li><a href="#why-annotations-of-inference-engineering">why &ldquo;annotations of inference engineering&rdquo;?</a></li>
+          <li><a href="#assumptions-for-readers">assumptions for readers</a></li>
+          <li><a href="#what-to-look-forward-to">what to look forward to</a></li>
+          <li><a href="#about-the-authors">about the authors</a></li>
+          <li><a href="#end-note">end note</a></li>
+        </ol>
+      </div>
+
+      <div class="prose">
+        <h2 id="why-annotations-of-inference-engineering">why &ldquo;annotations of inference engineering&rdquo;?</h2>
+        <p>Formally, inference engineering is the process of optimizing trained AI models in production to run faster, more reliably and cheaper at scale. Due to the recent shifts in AI adoption from training models to widespread deployment of models, inference engineering has become necessary to ensure that large-scale AI models are still economically viable and responsive enough for real-world users.</p>
+        <p>Both of us have developed great interest in the field of inference engineering lately, and we've both previously read the book <a href="https://www.baseten.co/inference-engineering/" target="_blank" rel="noopener"><em>Inference Engineering</em></a> by Philip Kiely and the Baseten team. We show our appreciation for <em>Inference Engineering</em> itself. It is concise, easy to parse, free!, and we both highly recommend taking a look at it yourself if you haven't already, especially as a first introduction to the field (you can download it <a href="https://www.baseten.co/inference-engineering/" target="_blank" rel="noopener">here</a>).</p>
+        <p>That said, some ideas, thoughts, comments, and questions naturally arose in our readings of the various chapters (for example, what are real world examples of this? Or how can we try out this concept ourselves locally?). In this blog, we will formalize these thoughts in writing (like annotations! hence the name of the blog) and as students aspiring to improve our own understandings of inference engineering, use this blog as a means to explore the field more deeply and discuss ideas relating to inference engineering beyond the confines of our own scattered minds.</p>
+
+        <figure class="fig">
+<pre role="img" aria-label="A page of the book with three add-ons attached to different passages: a real-world example, an experiment with code, and a discussion of where we disagree.">                  .-------------------------.
+                  | <b>inference engineering</b>   |
+                  | ----------------------- |
+                  | =====================   |
+ <b>+ a real-world</b>   | ======================= |
+   <b>example</b>  <b>-----&gt;</b>| <b>###################</b>     |
+   <i>case study</i>     | ====================    |
+                  | ==============          |
+                  |                         |
+                  | ======================  |
+                  | <b>~~~~~~~~~~~~~~~~~~~~~</b>   |  <b>&lt;--- + try it yourself</b>
+                  | ======================  |       <b>+ the code</b>
+ <b>+ where we</b>       | <b>]</b>==================     |       <i>experiment</i>
+   <b>disagree</b> <b>-----&gt;</b>| <b>]</b>====================   |
+   <i>discussion</i>     | ============            |
+                  '-------------------------'</pre>
+          <figcaption><span class="dim">fig. 1</span> each chapter of the book gets add-ons: real-world examples, experiments you can run, code, and the bits we disagree on</figcaption>
+        </figure>
+
+        <h2 id="assumptions-for-readers">assumptions for readers</h2>
+        <p>We don't have too many assumptions for readers to be honest. Mostly, they are:</p>
+        <ol>
+          <li>You've read the respective chapter of <em>Inference Engineering</em> beforehand or you are reading it alongside the annotations of the blog.</li>
+          <li>You have a rudimentary understanding of math and ML (i.e. knowing transformer architecture generally is good enough).</li>
+          <li>You have some basic familiarity with Python if you'd like to follow along with our code and experiments. You don't need a fancy setup to follow the experiments.</li>
+        </ol>
+        <p>Still, we will try our best to go through our various annotations from first principles and address any potential gaps along the way!</p>
+
+        <h2 id="what-to-look-forward-to">what to look forward to</h2>
+        <p>In the coming weeks, we hope to thoroughly go over our annotations for every chapter of <em>Inference Engineering</em> in order (skipping Chapter 0 since there's not really much to say about that one).</p>
+        <p>In each chapter, expect:</p>
+        <ul class="expect">
+          <li><span class="g" aria-hidden="true">(@)</span>real world case studies</li>
+          <li><span class="g" aria-hidden="true">&gt;_</span>small experiments you can run yourself</li>
+          <li><span class="g" aria-hidden="true">[1]</span>references to other resources and projects</li>
+          <li><span class="g" aria-hidden="true">?!</span>potential research ideas</li>
+          <li><span class="g" aria-hidden="true">{ }</span>code excerpts</li>
+          <li><span class="g" aria-hidden="true">=/=</span>disagreements between the two of us!</li>
+        </ul>
+        <p>We'll also note anything we find confusing, cool or significant.</p>
+        <p>In terms of timeline, we're still figuring out our posting schedule. For now, let's just say one blog/one chapter a week, for the sake of forcing a self-imposed obligation!</p>
+
+        <div class="roadmap" aria-label="Annotations of Inference Engineering schedule">
+          <p class="rm-head">[<b>#</b><span class="dim">-------</span>] 1/8</p>
+          <ol>
+            <li class="here"><span class="n">00</span><span class="t">welcome</span><span class="w">dec 1 <b>&lt;- you are here</b></span></li>
+            <li><span class="n">01</span><span class="t">prerequisites</span><span class="w">week 1</span></li>
+            <li><span class="n">02</span><span class="t">models</span><span class="w">week 2</span></li>
+            <li><span class="n">03</span><span class="t">hardware</span><span class="w">week 3</span></li>
+            <li><span class="n">04</span><span class="t">software</span><span class="w">week 4</span></li>
+            <li><span class="n">05</span><span class="t">techniques</span><span class="w">week 5</span></li>
+            <li><span class="n">06</span><span class="t">modalities</span><span class="w">week 6</span></li>
+            <li><span class="n">07</span><span class="t">production</span><span class="w">week 7</span></li>
+          </ol>
+        </div>
+
+        <h2 id="about-the-authors">about the authors</h2>
+        <p>As seen in our title, this blog is co-written by Michael Zhang and Stanley Zhou. We are both (at the time of writing) first year CS students at the University of Waterloo. We are not affiliated with the Baseten team or Philip Kiely, we're just fans of the book! For more information, check out our personal websites:</p>
+        <ul class="authors">
+          <li><b>michael zhang</b> <span class="dim">first-year cs @ waterloo</span> <a href="https://michaelshihongzhang.com/" target="_blank" rel="noopener">michaelshihongzhang.com &#8599;</a></li>
+          <li><b>stanley zhou</b> <span class="dim">first-year cs @ waterloo</span> <a href="https://www.stanleyzhou.cv/" target="_blank" rel="noopener">stanleyzhou.cv &#8599;</a></li>
+        </ul>
+        <p>This blog is posted on our respective personal websites and also on our <a href="https://github.com/Festyve/inferenceblog" target="_blank" rel="noopener">GitHub</a> (along with any accompanying code or rough work).</p>
+
+        <h2 id="end-note">end note</h2>
+        <p>This is our first ever blog post so we are VERY new to this. If you think this is cool, please support us 🥺</p>
+        <p>We are also VERY open to suggestions and comments of any kind. Feel free to contact either of us with support or hate of any kind and we will consider it all openly!</p>
+        <p class="signoff">&mdash; Michael and Stanley</p>
+      </div>
+
+      <p class="post-end">thoughts, corrections, or hate mail? <a href="https://michaelshihongzhang.com/">michael</a> or <a href="/contact">stanley</a> <span class="dim">|</span> <a href="https://github.com/Festyve/inferenceblog" target="_blank" rel="noopener">code &amp; rough work &#8599;</a></p>
+      <p class="post-back"><a href="/blogs">&lt; back to blogs</a></p>
+    </article>
+  </main>
+
+  <footer>last updated: december 1, 2026</footer>
+  <script src="/scroll.js"></script>
+  <script src="/cursor.js"></script>
+  <script src="/backdrop.js"></script>
+  <script src="/window.js"></script>
+</body>
+</html>
