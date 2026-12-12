@@ -3,12 +3,24 @@
     {
       "source": "/test",
       "destination": "/",
-      "permanent": true
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "stanleyzhou.vercel.app"
+        }
+      ]
     },
     {
       "source": "/test/:path*",
       "destination": "/:path*",
-      "permanent": true
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "stanleyzhou.vercel.app"
+        }
+      ]
     }
   ],
   "headers": [

@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+  background: #1a1a1a;
+  color: #dadadd;
+  font: 17px/1.55 Georgia, "Times New Roman", serif;
+  --link: #b9b6ff;
+  --muted: #aaaab3;
+  --rule: #414147;
+}
+body { max-width: 43rem; margin: auto; padding: 2.4rem 1.2rem 5rem; overflow-wrap: anywhere; }
+a { color: var(--link); text-decoration: none; text-underline-offset: .22em; }
+a:hover, a:focus-visible { text-decoration: underline; color: white; }
+header, .links, .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1.15rem; }
+header { flex-direction: column; align-items: stretch; }
+.name { color: #eeeef1; font-size: 1.45rem; font-weight: bold; }
+nav { display: flex; gap: 1.15rem; border-bottom: 1px solid var(--rule); margin-top: .28rem; }
+nav a { color: inherit; padding: .15rem 0 .48rem; margin-bottom: -1px; }
+nav a[aria-current] { color: var(--link); border-bottom: 2px solid; }
+main { margin-top: 1.45rem; }
+p { margin: .7rem 0; }
+.links { margin: 1rem 0 1.55rem; font-size: .95rem; }
+h1, h2, h3 { line-height: 1.3; color: #ededf0; }
+h1 { font-size: 1.48rem; margin: 1.6rem 0 .55rem; }
+h2 { text-align: center; border-bottom: 1px solid #66666c; padding-bottom: .55rem; margin: 1.9rem 0 1rem; font-size: 1.14rem; }
+h3 { margin: 0; font-size: 1rem; }
+.row { justify-content: space-between; margin-top: 1.1rem; }
+.row + p { margin: .18rem 0; }
+small, .kicker, .byline, .stats, .dim, .w { color: var(--muted); font-size: .9rem; }
+small { white-space: nowrap; }
+.post .post-title { margin-top: .3rem; }
+.book, .toc { margin: 1.4rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); }
+.book p, .stats, .byline { margin: .1rem 0; }
+ol, ul { padding-left: 1.4rem; }
+ol:has(.n) { padding: 0; }
+li:has(.n) { display: grid; grid-template-columns: 2ch 1fr auto; gap: .8rem; }
+.n { color: var(--link); }
+.post-end { border-top: 1px solid var(--rule); padding-top: 1rem; }
+@media (max-width: 560px) {
+  body { padding-top: 1.4rem; }
+  .row { flex-direction: column; gap: 0; }
+  li:has(.n) { grid-template-columns: 2ch 1fr; gap: 0 .7rem; }
+  .w { grid-column: 2; }
+}
