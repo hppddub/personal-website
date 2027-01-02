@@ -28,7 +28,7 @@ li { margin: .35rem 0; }
 </style>
 </head>
 <body>
-<a class="back" href="/basic">to personal website</a>
+<a class="back" href="/basic">&larr; to personal website</a>
 
 <main>
 <h1>Qwen4-35B-A3B on a 16GB RTX 5070 Ti</h1>
@@ -63,7 +63,7 @@ li { margin: .35rem 0; }
 <tr><th>GPU power</th><td>&#126; 200 W average, 253 W peak</td></tr>
 </tbody></table></div>
 
-<p><strong>Stability:</strong> We tested 852 mixed requests for over 30 minutes at a 64K context setting, seeing no errors or slowdown</p>
+<p><strong>Stability:</strong> We tested 852 mixed requests for over 30 minutes at a 64K context setting, seeing no failed requests or slowdown</p>
 
 <h2>Setup</h2>
 <ul>
@@ -76,7 +76,7 @@ li { margin: .35rem 0; }
 <h2>Quality</h2>
 <ul>
 <li><strong>From file creator:</strong> same top next token <strong>91.3%</strong> of the time, with a KL divergence of 0.050</li>
-<li><strong>Benchmark scores:</strong> around 98% of full quality (disclaimer: not tested on this exact config or file, but 98%+ is the standard for similar 4.00 bit quantizations)</li>
+<li><strong>Benchmark scores:</strong> not tested for this specific file, but a related 4-bit Basalt model kept 99.7%+ of its full precision score across 4 benchmarks (<a href="https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B-Basalt">source</a>)</li>
 </ul>
 
 <p>The benchmark script is <a href="https://github.com/hppddub/qwen4-35b-rtx5070ti-benchmark/blob/main/report_bench.py"><code>report_bench.py</code></a>, and the raw results are in <a href="https://github.com/hppddub/qwen4-35b-rtx5070ti-benchmark/tree/main/data"><code>data</code></a>.</p>
