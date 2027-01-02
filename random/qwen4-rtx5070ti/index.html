@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4-35B on a 16GB RTX 5070 Ti</title>
+<meta name="description" content="Measured speed, memory and stability of Qwen4-35B-A3B running locally on one 16GB RTX 5070 Ti.">
+<style>
+:root { color-scheme: dark; --line: #333; --dim: #aaa; }
+* { box-sizing: border-box; }
+body { background: #000; color: #fff; max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 4rem; font: 1rem/1.55 system-ui, sans-serif; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 2rem 0 .5rem; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 2.5rem 0 .5rem; }
+p { margin: .5rem 0 1rem; }
+a { color: #8ab4ff; }
+code { font-size: .9em; overflow-wrap: anywhere; }
+.back { display: inline-block; color: #fff; border: 1px solid #666; padding: .5rem .9rem; text-decoration: none; }
+.back:hover, .back:focus-visible { background: #fff; color: #000; }
+.note { color: var(--dim); font-size: .92rem; }
+.wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .5rem .8rem .5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { color: var(--dim); font-weight: normal; }
+tbody th { font-weight: normal; }
+li { margin: .35rem 0; }
+.r { white-space: nowrap; }
+</style>
+</head>
+<body>
+<a class="back" href="/basic">&larr; Back to stanleyzhou.cv/basic</a>
+
+<main>
+<h1>Qwen4-35B-A3B on a 16GB RTX 5070 Ti</h1>
+<p>A 35B mixture-of-experts model running locally on one gaming GPU, with a 128K context setting, on native Windows 11. Measured 2 January 2027.</p>
+<p><a href="https://github.com/hppddub/qwen4-35b-rtx5070ti-benchmark">Raw data, script and full method on GitHub</a></p>
+
+<h2>Generation speed</h2>
+<div class="wrap"><table>
+<thead><tr><th>tokens per second</th><th>Code</th><th>Story</th></tr></thead>
+<tbody>
+<tr><th>Thinking off</th><td>510 <span class="r">(504–518)</span></td><td>252 <span class="r">(250–255)</span></td></tr>
+<tr><th>Thinking on</th><td>478 <span class="r">(464–494)</span></td><td>303 <span class="r">(279–306)</span></td></tr>
+<tr><th>About 110K tokens of context, thinking off</th><td>443 <span class="r">(416–450)</span></td><td>242 <span class="r">(235–251)</span></td></tr>
+<tr><th>One long reply, single run</th><td>590 over 10,000 tokens</td><td>298 over 6,905 tokens</td></tr>
+</tbody></table></div>
+<p class="note">Medians of 3 runs, with the lowest and highest in brackets, unless marked. Speculative decoding was on, the engine's default, so speed depends on how predictable the text is.</p>
+
+<h2>Reading a prompt</h2>
+<div class="wrap"><table>
+<thead><tr><th>Uncached prompt</th><th>Prefill, tokens per second</th><th>Time to first token</th></tr></thead>
+<tbody>
+<tr><th>Under 100 tokens</th><td>not meaningful</td><td>about 0.36 s</td></tr>
+<tr><th>About 32K</th><td>7,900–8,100</td><td>4.0 s</td></tr>
+<tr><th>About 64K</th><td>9,000–9,200</td><td>6.9 s</td></tr>
+<tr><th>About 110K</th><td>9,300–9,700</td><td>11–12 s</td></tr>
+</tbody></table></div>
+<p class="note">With thinking on, story answers started after 15–29 seconds of thinking. Code answers started in under a second.</p>
+
+<h2>Memory, power and stability</h2>
+<ul>
+<li><strong>VRAM:</strong> 14.5 GiB</li>
+<li><strong>System DRAM in use, whole PC:</strong> 19–20 GiB with short prompts and 28.1 GiB at peak, against 6.5 GiB with the model off</li>
+<li><strong>GPU power:</strong> about 200 W on average, 253 W at peak</li>
+<li><strong>Stability:</strong> 852 mixed requests over 30 minutes at a 64K context setting, with no errors or slowdown. One multiplication answer was wrong.</li>
+</ul>
+
+<h2>Setup</h2>
+<ul>
+<li><strong>PC:</strong> RTX 5070 Ti 16GB, Ryzen 7 9700X, 32GB DDR5-6000, NVMe SSD</li>
+<li><strong>Engine:</strong> <a href="https://github.com/jesdga95/basalt">Basalt v0.12.0</a>, 8-bit KV cache</li>
+<li><strong>Base model:</strong> <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a></li>
+<li><strong>Quantized file:</strong> <a href="https://huggingface.co/florian862-art/Qwen4-35B-A3B-STQ-Basalt"><code>Qwen4-35B-A3B-STQ-4.000bpw-24GB-v4.basalt</code></a>, averaging 4.00 bits per weight on the expert layers</li>
+</ul>
+
+<h2>Quality</h2>
+<p>The file's creator reports that it picks the same top next token as the full-precision model 91.3% of the time. That measures similarity, not accuracy, and I didn't measure it myself. I found no benchmark scores for this exact file, so how much accuracy it loses is unknown.</p>
+<p class="note">These results are from one PC, with one short prompt each for code and stories. Other prompts and systems will differ.</p>
+</main>
+</body>
+</html>
