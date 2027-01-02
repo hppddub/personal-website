@@ -10,7 +10,7 @@
 
   function wide() { return main.clientWidth >= WIDE; }
   function clean(p) { return p.replace(/\/+$/, ''); }
-  function isPost(a) { return a.origin === location.origin && /^\/blogs\/.+/.test(clean(a.pathname)); }
+  function isPost(a) { return a.origin === location.origin && /^\/old2\/blogs\/.+/.test(clean(a.pathname)); }
 
   var docs = {};
   function getDoc(url) {
@@ -30,7 +30,7 @@
   // while a post is open, "blogs" stays lit in the tabs but the arrow keys and
   // scrolling past the end stop jumping to the next section, so you can read
   function reading(on) {
-    var a = document.querySelector('nav a[href="/blogs"]');
+    var a = document.querySelector('nav a[href="/old2/blogs"]');
     if (!a) return;
     if (on) { a.removeAttribute('aria-current'); a.classList.add('here'); }
     else { a.setAttribute('aria-current', 'page'); a.classList.remove('here'); }
@@ -118,7 +118,7 @@
   function close() {
     main.classList.remove('open');
     reader.replaceChildren();
-    if (clean(location.pathname) !== '/blogs') history.pushState({ blog: 1 }, '', '/blogs');
+    if (clean(location.pathname) !== '/old2/blogs') history.pushState({ blog: 1 }, '', '/old2/blogs');
     document.title = 'stanley zhou | blogs';
     setWinTitle('/blogs'); markActive(''); reading(false);
   }
@@ -142,7 +142,7 @@
   var art = main.querySelector('article.post');
   views(art); sizer(art);
   if (!art || !wide()) return;
-  getDoc('/blogs').then(function (doc) {
+  getDoc('/old2/blogs').then(function (doc) {
     var list = doc.querySelector('section#blogs');
     if (!list) return;
     var pane = document.createElement('div');

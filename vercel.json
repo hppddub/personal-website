@@ -21,6 +21,46 @@
           "value": "stanleyzhou.vercel.app"
         }
       ]
+    },
+    {
+      "source": "/basic",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/basic/:path(.*)",
+      "destination": "/:path",
+      "permanent": false
+    },
+    {
+      "source": "/about{/}?",
+      "destination": "/#about",
+      "permanent": false
+    },
+    {
+      "source": "/education{/}?",
+      "destination": "/#education",
+      "permanent": false
+    },
+    {
+      "source": "/experiences{/}?",
+      "destination": "/#experience",
+      "permanent": false
+    },
+    {
+      "source": "/projects{/}?",
+      "destination": "/#hackathons",
+      "permanent": false
+    },
+    {
+      "source": "/blogs{/}?",
+      "destination": "/#blogs",
+      "permanent": false
+    },
+    {
+      "source": "/contact{/}?",
+      "destination": "/#contact",
+      "permanent": false
     }
   ],
   "headers": [

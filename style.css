@@ -1,0 +1,17 @@
+/* browser defaults, except: black background, white text, one font size */
+:root { color-scheme: dark; }
+/* the links at the top stay on one line, and the page is exactly that wide, so no text runs past them */
+body { background: black; color: white; width: min-content; }
+nav { white-space: nowrap; }
+h1, h2, h3 { font-size: 1em; }
+/* entry titles sit right on top of their bullets; only the name and section headings are bold */
+h3 { font-weight: normal; margin-bottom: 0; }
+h3 + ul { margin-top: 0; }
+/* dividers: a line of dashes, as many as fit */
+hr { border: 0; color: inherit; height: 1.2em; line-height: 1.2; overflow: hidden; word-break: break-all; }
+hr::before { content: "----------------------------------------------------------------------------------------------------------------------------------------------------------------"; }
+/* phones narrower than the links: use the whole screen and let them wrap */
+@media (max-width: 30em) {
+  body { width: auto; }
+  nav { white-space: normal; }
+}

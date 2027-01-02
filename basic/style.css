@@ -1,7 +1,0 @@
-/* browser defaults, except: black background, white text, one font size, readable line length */
-:root { color-scheme: dark; }
-body { background: black; color: white; max-width: 45em; }
-h1, h2, h3 { font-size: 1em; }
-/* entry titles sit right on top of their bullets; only the name and section headings are bold */
-h3 { font-weight: normal; margin-bottom: 0; }
-h3 + ul { margin-top: 0; }

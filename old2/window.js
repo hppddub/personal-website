@@ -21,7 +21,7 @@
   function button(cls, text, label) { var b = el('button', 'win-btn ' + cls, text); b.type = 'button'; b.setAttribute('aria-label', label); b.title = label; return b; }
 
   // ---- build the window around the page content
-  var seg = location.pathname.replace(/\/+$/, '').split('/').pop() || 'about';
+  var seg = location.pathname.replace(/^\/old2/, '').replace(/\/+$/, '').split('/').pop() || 'about';
   var win = el('div', 'win');
   var bar = el('div', 'win-bar');
   var title = el('span', 'win-title', '~/' + seg);
@@ -166,7 +166,7 @@
   addEventListener('resize', function () { if (st.s === 'min') apply(false); });
 
   // ---- while minimized, moving between sections swaps the window's content in place
-  var SECTION = /^\/(about|education|experiences|projects|blogs|contact)?\/?$/;
+  var SECTION = /^\/old2(\/(about|education|experiences|projects|blogs|contact))?\/?$/;
   var swapping = 0;
   function pageContent(doc) {
     return Array.prototype.slice.call(doc.body.children).filter(function (n) {
@@ -198,7 +198,7 @@
       dockStatus();
       if (push) history.pushState({ win: 1 }, '', url);
       document.title = doc.title;
-      seg = location.pathname.replace(/\/+$/, '').split('/').pop() || 'about';
+      seg = location.pathname.replace(/^\/old2/, '').replace(/\/+$/, '').split('/').pop() || 'about';
       title.textContent = '~/' + seg; dock.textContent = '[ ~/' + seg + ' ]';
       body.scrollTop = 0;
       if (window.__scrollNavRefresh) window.__scrollNavRefresh();
