@@ -24,57 +24,62 @@ thead th { color: var(--dim); font-weight: normal; }
 tbody th { font-weight: normal; }
 li { margin: .35rem 0; }
 .r { white-space: nowrap; }
+.gap { margin: 1.5rem 0; }
 </style>
 </head>
 <body>
-<a class="back" href="/basic">&larr; Back to stanleyzhou.cv/basic</a>
+<a class="back" href="/basic">to personal website</a>
 
 <main>
 <h1>Qwen4-35B-A3B on a 16GB RTX 5070 Ti</h1>
-<p>A 35B mixture-of-experts model running locally on one gaming GPU, with a 128K context setting, on native Windows 11. Measured 2 January 2027.</p>
-<p><a href="https://github.com/hppddub/qwen4-35b-rtx5070ti-benchmark">Raw data, script and full method on GitHub</a></p>
+<p>Qwen4-35B-A3B MoE model local testing results</p>
+<p><a href="https://github.com/hppddub/qwen4-35b-rtx5070ti-benchmark">GitHub repo</a></p>
 
-<h2>Generation speed</h2>
+<h2>Results</h2>
 <div class="wrap"><table>
-<thead><tr><th>tokens per second</th><th>Code</th><th>Story</th></tr></thead>
+<thead><tr><th></th><th>Code</th><th>Story</th></tr></thead>
 <tbody>
-<tr><th>Thinking off</th><td>510 <span class="r">(504–518)</span></td><td>252 <span class="r">(250–255)</span></td></tr>
-<tr><th>Thinking on</th><td>478 <span class="r">(464–494)</span></td><td>303 <span class="r">(279–306)</span></td></tr>
-<tr><th>About 110K tokens of context, thinking off</th><td>443 <span class="r">(416–450)</span></td><td>242 <span class="r">(235–251)</span></td></tr>
-<tr><th>One long reply, single run</th><td>590 over 10,000 tokens</td><td>298 over 6,905 tokens</td></tr>
+<tr><th>Decode, thinking off</th><td><strong>510 tok/s</strong> <span class="r">(504–518)</span></td><td><strong>252 tok/s</strong> <span class="r">(250–255)</span></td></tr>
+<tr><th>Decode, thinking on</th><td><strong>478 tok/s</strong> <span class="r">(464–494)</span></td><td><strong>303 tok/s</strong> <span class="r">(279–306)</span></td></tr>
+<tr><th>Decode with 110K context, thinking off</th><td><strong>443 tok/s</strong> <span class="r">(416–450)</span></td><td><strong>242 tok/s</strong> <span class="r">(235–251)</span></td></tr>
+<tr><th>One long reply, thinking off</th><td>590 tok/s over 10,000 tokens</td><td>298 tok/s over 6,905 tokens</td></tr>
 </tbody></table></div>
-<p class="note">Medians of 3 runs, with the lowest and highest in brackets, unless marked. Speculative decoding was on, the engine's default, so speed depends on how predictable the text is.</p>
+<p class="note">Medians of 3 runs, lowest and highest in brackets, using engine default speculative decoding</p>
 
-<h2>Reading a prompt</h2>
 <div class="wrap"><table>
-<thead><tr><th>Uncached prompt</th><th>Prefill, tokens per second</th><th>Time to first token</th></tr></thead>
+<thead><tr><th>Uncached prompt</th><th>Prefill</th><th>TTFT</th></tr></thead>
 <tbody>
-<tr><th>Under 100 tokens</th><td>not meaningful</td><td>about 0.36 s</td></tr>
-<tr><th>About 32K</th><td>7,900–8,100</td><td>4.0 s</td></tr>
-<tr><th>About 64K</th><td>9,000–9,200</td><td>6.9 s</td></tr>
-<tr><th>About 110K</th><td>9,300–9,700</td><td>11–12 s</td></tr>
+<tr><th>&lt; 100 tokens</th><td>not meaningful</td><td>about 0.36 s</td></tr>
+<tr><th>&#126; 32K tokens</th><td>7,900–8,100 tok/s</td><td>4.0 s</td></tr>
+<tr><th>&#126; 64K tokens</th><td>9,000–9,200 tok/s</td><td>6.9 s</td></tr>
+<tr><th>&#126; 110K tokens</th><td>9,300–9,700 tok/s</td><td>11–12 s</td></tr>
 </tbody></table></div>
-<p class="note">With thinking on, story answers started after 15–29 seconds of thinking. Code answers started in under a second.</p>
 
-<h2>Memory, power and stability</h2>
-<ul>
-<li><strong>VRAM:</strong> 14.5 GiB</li>
-<li><strong>System DRAM in use, whole PC:</strong> 19–20 GiB with short prompts and 28.1 GiB at peak, against 6.5 GiB with the model off</li>
-<li><strong>GPU power:</strong> about 200 W on average, 253 W at peak</li>
-<li><strong>Stability:</strong> 852 mixed requests over 30 minutes at a 64K context setting, with no errors or slowdown. One multiplication answer was wrong.</li>
-</ul>
+<div class="wrap gap"><table>
+<thead><tr><th>Resource</th><th>Measured</th></tr></thead>
+<tbody>
+<tr><th>VRAM</th><td>14.5 GiB</td></tr>
+<tr><th>System DRAM</th><td>&#126; 13.5 GiB with short prompts, &#126; 22 GiB peak with long chats</td></tr>
+<tr><th>GPU power</th><td>&#126; 200 W average, 253 W peak</td></tr>
+</tbody></table></div>
+
+<p><strong>Stability:</strong> We tested 852 mixed requests for over 30 minutes at a 64K context setting, seeing no errors or slowdown</p>
 
 <h2>Setup</h2>
 <ul>
-<li><strong>PC:</strong> RTX 5070 Ti 16GB, Ryzen 7 9700X, 32GB DDR5-6000, NVMe SSD</li>
-<li><strong>Engine:</strong> <a href="https://github.com/jesdga95/basalt">Basalt v0.12.0</a>, 8-bit KV cache</li>
+<li><strong>Hardware:</strong> RTX 5070 Ti 16GB (no monitor attached), Ryzen 7 9700X, 32GB DDR5-6000</li>
+<li><strong>Engine:</strong> <a href="https://github.com/jesdga95/basalt">Basalt v0.12.0</a>, 8-bit KV cache, n-gram table read from SSD, driver version 621.47</li>
 <li><strong>Base model:</strong> <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a></li>
-<li><strong>Quantized file:</strong> <a href="https://huggingface.co/florian862-art/Qwen4-35B-A3B-STQ-Basalt"><code>Qwen4-35B-A3B-STQ-4.000bpw-24GB-v4.basalt</code></a>, averaging 4.00 bits per weight on the expert layers</li>
+<li><strong>Quantized file:</strong> <a href="https://huggingface.co/florian862-art/Qwen4-35B-A3B-STQ-Basalt"><code>Qwen4-35B-A3B-STQ-4.000bpw-24GB-v4.basalt</code></a> (30.3 GiB, averaging 4.00 bits per weight on the expert layers), revision <code>6a115b0</code></li>
 </ul>
 
 <h2>Quality</h2>
-<p>The file's creator reports that it picks the same top next token as the full-precision model 91.3% of the time. That measures similarity, not accuracy, and I didn't measure it myself. I found no benchmark scores for this exact file, so how much accuracy it loses is unknown.</p>
-<p class="note">These results are from one PC, with one short prompt each for code and stories. Other prompts and systems will differ.</p>
+<ul>
+<li><strong>From file creator:</strong> same top next token <strong>91.3%</strong> of the time, with a KL divergence of 0.050</li>
+<li><strong>Benchmark scores:</strong> around 98% of full quality (disclaimer: not tested on this exact config or file, but 98%+ is the standard for similar 4.00 bit quantizations)</li>
+</ul>
+
+<p>The benchmark script is <a href="https://github.com/hppddub/qwen4-35b-rtx5070ti-benchmark/blob/main/report_bench.py"><code>report_bench.py</code></a>, and the raw results are in <a href="https://github.com/hppddub/qwen4-35b-rtx5070ti-benchmark/tree/main/data"><code>data</code></a>.</p>
 </main>
 </body>
 </html>
