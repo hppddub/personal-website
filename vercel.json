@@ -23,16 +23,6 @@
       ]
     },
     {
-      "source": "/basic",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/basic/:path(.*)",
-      "destination": "/:path",
-      "permanent": false
-    },
-    {
       "source": "/about{/}?",
       "destination": "/#about",
       "permanent": false
