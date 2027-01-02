@@ -44,7 +44,7 @@ li { margin: .35rem 0; }
 <tr><th>Decode with 110K context, thinking off</th><td><strong>443 tok/s</strong> <span class="r">(416–450)</span></td><td><strong>242 tok/s</strong> <span class="r">(235–251)</span></td></tr>
 <tr><th>One long reply, thinking off</th><td>590 tok/s over 10,000 tokens</td><td>298 tok/s over 6,905 tokens</td></tr>
 </tbody></table></div>
-<p class="note">Medians of 3 runs, lowest and highest in brackets, using engine default speculative decoding</p>
+<p class="note">Medians of 3 runs, lowest and highest in brackets, using engine default speculative decoding, 128K context setting</p>
 
 <div class="wrap"><table>
 <thead><tr><th>Uncached prompt</th><th>Prefill</th><th>TTFT</th></tr></thead>
@@ -68,7 +68,7 @@ li { margin: .35rem 0; }
 <h2>Setup</h2>
 <ul>
 <li><strong>Hardware:</strong> RTX 5070 Ti 16GB (no monitor attached), Ryzen 7 9700X, 32GB DDR5-6000</li>
-<li><strong>Engine:</strong> <a href="https://github.com/jesdga95/basalt">Basalt v0.12.0</a>, 8-bit KV cache, n-gram table read from SSD, driver version 621.47</li>
+<li><strong>Engine:</strong> <a href="https://github.com/jesdga95/basalt">Basalt v0.12.0</a>, 128K context setting, 8-bit KV cache, n-gram table read from SSD, driver version 621.47</li>
 <li><strong>Base model:</strong> <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a></li>
 <li><strong>Quantized file:</strong> <a href="https://huggingface.co/florian862-art/Qwen4-35B-A3B-STQ-Basalt"><code>Qwen4-35B-A3B-STQ-4.000bpw-24GB-v4.basalt</code></a> (30.3 GiB, averaging 4.00 bits per weight on the expert layers), revision <code>6a115b0</code></li>
 </ul>
