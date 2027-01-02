@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4-35B on a 16GB RTX 5070 Ti</title>
+<meta name="description" content="Measured speed, memory and stability of Qwen4-35B-A3B running locally on one 16GB RTX 5070 Ti.">
+<style>
+:root { color-scheme: dark; --line: #333; --dim: #aaa; }
+* { box-sizing: border-box; }
+body { background: #000; color: #fff; max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 4rem; font: 1rem/1.55 system-ui, sans-serif; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 2rem 0 .5rem; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 2.5rem 0 .5rem; }
+p { margin: .5rem 0 1rem; }
+a { color: #8ab4ff; }
+code { font-size: .9em; overflow-wrap: anywhere; }
+.back { display: inline-block; color: #fff; border: 1px solid #666; padding: .5rem .9rem; text-decoration: none; }
+.back:hover, .back:focus-visible { background: #fff; color: #000; }
+.note { color: var(--dim); font-size: .92rem; }
+.wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .5rem .8rem .5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { color: var(--dim); font-weight: normal; }
+tbody th { font-weight: normal; }
+li { margin: .35rem 0; }
+.r { white-space: nowrap; }
+.gap { margin: 1.5rem 0; }
+</style>
+</head>
+<body>
+<a class="back" href="/basic">&larr; to personal website</a>
+
+<main>
+<h1>Qwen4-35B-A3B on a 16GB RTX 5070 Ti</h1>
+<p>Qwen4-35B-A3B MoE model local testing results</p>
+<p><a href="https://github.com/hppddub/qwen4-35b-rtx5070ti-benchmark">GitHub repo</a></p>
+
+<h2>Results</h2>
+<div class="wrap"><table>
+<thead><tr><th></th><th>Code</th><th>Story</th></tr></thead>
+<tbody>
+<tr><th>Decode, thinking off</th><td><strong>510 tok/s</strong> <span class="r">(504–518)</span></td><td><strong>252 tok/s</strong> <span class="r">(250–255)</span></td></tr>
+<tr><th>Decode, thinking on</th><td><strong>478 tok/s</strong> <span class="r">(464–494)</span></td><td><strong>303 tok/s</strong> <span class="r">(279–306)</span></td></tr>
+<tr><th>Decode with 110K context, thinking off</th><td><strong>443 tok/s</strong> <span class="r">(416–450)</span></td><td><strong>242 tok/s</strong> <span class="r">(235–251)</span></td></tr>
+<tr><th>One long reply, thinking off</th><td>590 tok/s over 10,000 tokens</td><td>298 tok/s over 6,905 tokens</td></tr>
+</tbody></table></div>
+<p class="note">Medians of 3 runs, lowest and highest in brackets, using engine default speculative decoding, 128K context setting</p>
+
+<div class="wrap"><table>
+<thead><tr><th>Uncached prompt</th><th>Prefill</th><th>TTFT</th></tr></thead>
+<tbody>
+<tr><th>&lt; 100 tokens</th><td>not meaningful</td><td>about 0.36 s</td></tr>
+<tr><th>&#126; 32K tokens</th><td>7,900–8,100 tok/s</td><td>4.0 s</td></tr>
+<tr><th>&#126; 64K tokens</th><td>9,000–9,200 tok/s</td><td>6.9 s</td></tr>
+<tr><th>&#126; 110K tokens</th><td>9,300–9,700 tok/s</td><td>11–12 s</td></tr>
+</tbody></table></div>
+
+<div class="wrap gap"><table>
+<thead><tr><th>Resource</th><th>Measured</th></tr></thead>
+<tbody>
+<tr><th>VRAM</th><td>14.5 GiB</td></tr>
+<tr><th>System DRAM</th><td>&#126; 13.5 GiB with short prompts, &#126; 22 GiB peak with long chats</td></tr>
+<tr><th>GPU power</th><td>&#126; 200 W average, 253 W peak</td></tr>
+</tbody></table></div>
+
+<p><strong>Stability:</strong> We tested 852 mixed requests for over 30 minutes at a 64K context setting, seeing no failed requests or slowdown</p>
+
+<h2>Setup</h2>
+<ul>
+<li><strong>Hardware:</strong> RTX 5070 Ti 16GB (no monitor attached), Ryzen 7 9700X, 32GB DDR5-6000</li>
+<li><strong>Engine:</strong> <a href="https://github.com/jesdga95/basalt">Basalt v0.12.0</a>, 128K context setting, 8-bit KV cache, n-gram table read from SSD, driver version 621.47</li>
+<li><strong>Base model:</strong> <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a></li>
+<li><strong>Quantized file:</strong> <a href="https://huggingface.co/florian862-art/Qwen4-35B-A3B-STQ-Basalt"><code>Qwen4-35B-A3B-STQ-4.000bpw-24GB-v4.basalt</code></a> (30.3 GiB, averaging 4.00 bits per weight on the expert layers), revision <code>6a115b0</code></li>
+</ul>
+
+<h2>Quality</h2>
+<ul>
+<li><strong>From file creator:</strong> same top next token <strong>91.3%</strong> of the time, with a KL divergence of 0.050</li>
+<li><strong>Benchmark scores:</strong> not tested for this specific file, but a related 4-bit Basalt model kept 99.7%+ of its full precision score across 4 benchmarks (<a href="https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B-Basalt">source</a>)</li>
+</ul>
+
+<p>The benchmark script is <a href="https://github.com/hppddub/qwen4-35b-rtx5070ti-benchmark/blob/main/report_bench.py"><code>report_bench.py</code></a>, and the raw results are in <a href="https://github.com/hppddub/qwen4-35b-rtx5070ti-benchmark/tree/main/data"><code>data</code></a>.</p>
+</main>
+</body>
+</html>
